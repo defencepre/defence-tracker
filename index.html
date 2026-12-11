@@ -4,6 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DEFENCE TRACKER — JAI HIND 🇮🇳</title>
+  <meta name="theme-color" content="#0B2545" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Defence Tracker" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style id="pwa-compact-slider">
+    .theme-slider{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:thin;scroll-snap-type:x mandatory}
+    .theme-slider::-webkit-scrollbar{height:4px}
+    .theme-slider::-webkit-scrollbar-thumb{background:rgba(213,174,88,.5);border-radius:4px}
+    .theme-slider::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:4px}
+    .theme-pill{flex:0 0 auto;scroll-snap-align:start}
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{scrollbar-width:none}
+  </style>
+
   <!-- 100% Offline-Ready: Zero External Scripts, Fonts, or Stylesheets -->
 
   <style id="offline-utilities">
@@ -818,13 +837,26 @@ table{border-collapse:collapse}
       <button type="button" data-nav="analytics" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="bar-chart-3" class="w-4 h-4 text-[#1769AA]"></i>Weekly Analytics</button>
       <button type="button" data-nav="notifications" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="bell" class="w-4 h-4 text-[#1769AA]"></i>Notification Centre</button>
       <button type="button" data-nav="settings" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#1769AA]"></i>Personalisation & Settings</button>
+      <button type="button" data-nav="connect" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="globe" class="w-4 h-4 text-[#1769AA]"></i>Connect / Social</button>
+      <button type="button" data-nav="help" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="info" class="w-4 h-4 text-[#1769AA]"></i>Help Centre</button>
+      <button type="button" data-nav="privacy" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="lock" class="w-4 h-4 text-[#1769AA]"></i>Privacy</button>
+      <button type="button" id="install-app-btn" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="download" class="w-4 h-4 text-[#D5AE58]"></i>Install App (PWA)</button>
 
-      <div class="pt-4 mt-2 border-t border-white/10 space-y-2 px-1">
+      <div class="pt-4 mt-2 border-t border-white/10 space-y-1 px-1">
         <div class="flex items-center justify-between px-2">
-          <span class="text-[10px] uppercase tracking-widest text-muted-dyn font-semibold">Themes (7)</span>
-          <button type="button" id="drawer-density-toggle" class="text-[10px] font-bold text-[#D5AE58] hover:underline">Compact Mode</button>
+          <span class="text-[10px] uppercase tracking-widest text-muted-dyn font-semibold">Themes (7) • Swipe</span>
+          <button type="button" data-nav="settings" class="text-[10px] font-bold text-[#D5AE58] hover:underline">All Themes</button>
         </div>
-        <div id="quick-theme-list" class="grid grid-cols-1 gap-1.5"></div>
+        <div id="quick-theme-list" class="theme-slider no-scrollbar"></div>
+      </div>
+      <div class="pt-3 mt-1 border-t border-white/10 space-y-2 px-1">
+        <div class="px-2 text-[10px] uppercase tracking-widest text-muted-dyn font-semibold">Follow Us</div>
+        <div class="flex gap-2 px-1 pb-1 overflow-x-auto no-scrollbar">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0">📸 Instagram</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0">▶️ YouTube</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0">✈️ Telegram</a>
+          <a href="https://wa.me/" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0">💬 WhatsApp</a>
+        </div>
       </div>
     </div>
   </aside>
@@ -1243,6 +1275,7 @@ table{border-collapse:collapse}
             customBgUrl: "",
             customCss: "",
             geminiApiKey: "",
+            socialLinks: { instagram: "https://instagram.com/", youtube: "https://youtube.com/", telegram: "https://t.me/", whatsapp: "https://wa.me/" },
             notifPrefs: {
               recruitment: true,
               deadline: true,
@@ -1550,19 +1583,14 @@ table{border-collapse:collapse}
         list.innerHTML = THEMES.map(t => {
           const isAct = activeObj.id === t.id;
           return `
-            <button type="button" data-quick-theme="${t.id}"
-              class="w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl border text-left transition ${isAct ? "btn-theme-primary" : "border-white/10 bg-white/5 hover:bg-white/10"}">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-5 h-5 rounded-full border border-white/40 shrink-0 flex overflow-hidden shadow-inner">
-                  <span class="w-1/2 h-full" style="background:${t.swatch1}"></span>
-                  <span class="w-1/2 h-full" style="background:${t.swatch2}"></span>
-                </span>
-                <div class="min-w-0 leading-tight">
-                  <div class="text-xs font-bold truncate">${t.name}</div>
-                  <div class="text-[10px] ${isAct ? "text-white/85" : "text-muted-dyn"} truncate">${t.desc}</div>
-                </div>
-              </div>
-              ${isAct ? `<i data-lucide="check" class="w-3.5 h-3.5 text-white shrink-0"></i>` : ""}
+            <button type="button" data-quick-theme="${t.id}" title="${t.name} — ${t.desc}"
+              class="theme-pill flex items-center gap-1.5 px-2 py-1.5 rounded-full border text-[11px] font-bold whitespace-nowrap transition ${isAct ? "btn-theme-primary" : "border-white/15 bg-white/5 hover:bg-white/15"}">
+              <span class="w-3.5 h-3.5 rounded-full border border-white/40 shrink-0 flex overflow-hidden">
+                <span class="w-1/2 h-full" style="background:${t.swatch1}"></span>
+                <span class="w-1/2 h-full" style="background:${t.swatch2}"></span>
+              </span>
+              <span>${t.name.split(" ").slice(-1)[0]}</span>
+              ${isAct ? `<i data-lucide="check" class="w-3 h-3 shrink-0"></i>` : ""}
             </button>`;
         }).join("");
         lucide.createIcons({ root: list });
@@ -2788,7 +2816,7 @@ table{border-collapse:collapse}
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-2 sm:col-span-2">
                   <label class="text-xs font-bold text-muted-dyn">7 Patriotic HD Themes (Full-Screen Photo + Matching Buttons)</label>
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="theme-slider no-scrollbar">
                     ${THEMES.map(t => {
                       const isAct = getActiveThemeObj().id === t.id;
                       return `
@@ -3275,6 +3303,58 @@ table{border-collapse:collapse}
       }
 
       // ================= MAIN RENDER & EVENT WIRING =================
+
+      function socialLink(k){ try{ const s=(state.settings && state.settings.socialLinks)||{}; return s[k]||{instagram:"https://instagram.com/",youtube:"https://youtube.com/",telegram:"https://t.me/",whatsapp:"https://wa.me/"}[k]||"#"; }catch(e){ return "#"; } }
+      function renderConnect(){
+        const sl = socialLink;
+        const card=(href,emoji,name,desc)=>`<a href="${href}" target="_blank" rel="noopener" class="glass-card glass-card-hover p-4 flex items-center gap-3"><span class="text-2xl">${emoji}</span><span class="flex-1"><span class="block text-sm font-extrabold">${name}</span><span class="block text-xs text-muted-dyn">${desc}</span></span><i data-lucide="external-link" class="w-4 h-4 text-[#D5AE58]"></i></a>`;
+        return `<div class="space-y-4">
+          <div class="glass-card p-5">
+            <h1 class="text-xl font-black">Connect / Social 🇮🇳</h1>
+            <p class="text-sm text-muted-dyn mt-1">Follow Defence Tracker for NDA / AFCAT / IAF updates, tips and motivation.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${card(sl("instagram"),"📸","Instagram","Daily study reels & tips")}
+            ${card(sl("youtube"),"▶️","YouTube","Lectures & PYQ breakdowns")}
+            ${card(sl("telegram"),"✈️","Telegram Channel","Instant recruitment alerts")}
+            ${card(sl("whatsapp"),"💬","WhatsApp Channel","Daily target & streak motivation")}
+          </div>
+          <div class="glass-card p-5 space-y-3">
+            <h2 class="font-extrabold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4 text-[#D5AE58]"></i>Install as App (PWA)</h2>
+            <ol class="text-sm space-y-1.5 text-muted-dyn list-decimal pl-5">
+              <li>Open this site in <strong>Chrome</strong> on Android.</li>
+              <li>Tap the <strong>⋮ three-dot</strong> menu top-right.</li>
+              <li>Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
+              <li>Defence Tracker will open like an APK — full screen, works offline!</li>
+            </ol>
+            <button type="button" id="install-app-btn-page" class="px-4 py-2 rounded-xl btn-theme-primary text-xs font-extrabold">Install App Now</button>
+            <p class="text-[11px] text-muted-dyn">iPhone: Share → Add to Home Screen.</p>
+          </div>
+        </div>`;
+      }
+      function renderHelp(){
+        return `<div class="space-y-4"><div class="glass-card p-5"><h1 class="text-xl font-black">Help Centre</h1><p class="text-sm text-muted-dyn mt-1">Quick guide — everything works offline after first load.</p></div>
+        <div class="glass-card p-5 space-y-3 text-sm">
+          <div><strong>Exam Tracker:</strong> Add exam → subject → chapter, tick ✓ when done.</div>
+          <div><strong>Study Progress:</strong> Daily check-in builds your streak 🔥</div>
+          <div><strong>Recruitment:</strong> Green = released/result, Orange = upcoming, Red = closed.</div>
+          <div><strong>Themes:</strong> Swipe the small theme slider in the menu — 7 patriotic themes.</div>
+          <div><strong>Install:</strong> Chrome ⋮ menu → Install app / Add to Home screen.</div>
+          <div><strong>Backup:</strong> Settings → Backup & Restore (JSON download).</div>
+          <div class="pt-2 border-t border-white/10 text-muted-dyn text-xs">Gemini AI (bottom-left) से theme बदलो, PDF/PPT/इमेज बनाओ — API key Settings में डालो.</div>
+        </div></div>`;
+      }
+      function renderPrivacy(){
+        return `<div class="space-y-4"><div class="glass-card p-5"><h1 class="text-xl font-black">Privacy Policy</h1><p class="text-sm text-muted-dyn mt-1">Last updated: Dec 2026</p></div>
+        <div class="glass-card p-5 space-y-3 text-sm text-muted-dyn leading-relaxed">
+          <p>Defence Tracker is an independent educational platform, not affiliated with any government organisation.</p>
+          <p>All your study data (exams, chapters, streaks, settings) is stored <strong>only in your browser's localStorage</strong> on your device. Nothing is uploaded to a server by this app.</p>
+          <p>Gemini AI features work only when you add your own API key; your key is also stored locally on your device.</p>
+          <p>Social links open external platforms (Instagram/YouTube/Telegram/WhatsApp) under their own privacy policies.</p>
+          <p>Clearing browser data will clear your tracker data — use Backup (Settings) regularly.</p>
+        </div></div>`;
+      }
+
       function renderPage() {
         applyThemeAndBg();
         updateNavState();
@@ -3293,6 +3373,9 @@ table{border-collapse:collapse}
         else if (currentPage === "notifications") main.innerHTML = renderNotifications();
         else if (currentPage === "settings") main.innerHTML = renderSettings();
         else if (currentPage === "about") main.innerHTML = renderAbout();
+        else if (currentPage === "connect") main.innerHTML = renderConnect();
+        else if (currentPage === "help") main.innerHTML = renderHelp();
+        else if (currentPage === "privacy") main.innerHTML = renderPrivacy();
         else if (currentPage === "admin") main.innerHTML = renderAdminDashboard();
 
         lucide.createIcons({ root: main });
@@ -4659,6 +4742,19 @@ table{border-collapse:collapse}
         btn.appendChild(rip);
         setTimeout(() => rip.remove(), 560);
       });
+
+
+      // --- PWA: Service Worker + Install prompt ---
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; const b=document.getElementById("install-app-btn"); if(b) b.style.outline="2px solid #D5AE58"; });
+      async function installPwaApp(){
+        if (deferredPrompt) { deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; if(r && r.outcome==="accepted"){ showToast("App installed! 🎉", "green"); } deferredPrompt=null; return; }
+        showToast("Chrome ⋮ menu → Install app / Add to Home screen use karein", "orange");
+      }
+      document.addEventListener("click", e => { const b=e.target.closest && e.target.closest("#install-app-btn, #install-app-btn-page"); if(b){ installPwaApp(); } });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").then(()=>console.log("[PWA] SW registered")).catch(err=>console.warn("[PWA] SW failed", err)); });
+      }
 
       // Initial Boot
       lucide.createIcons();
