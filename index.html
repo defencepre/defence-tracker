@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071B35" />
+    <meta name="description" content="Defence Tracker – organise defence exam preparation, track study progress and follow verified recruitment updates. JAI HIND 🇮🇳" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>DEFENCE TRACKER · JAI HIND</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var s = JSON.parse(localStorage.getItem('defenceTracker.settings') || '{}');
+        var t = s.theme || 'dark';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.classList.toggle('light', !dark);
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/defence-tracker/assets/index-BdnMN0R-.js"></script>
+    <link rel="modulepreload" crossorigin href="/defence-tracker/assets/react-DTqL15BY.js">
+    <link rel="stylesheet" crossorigin href="/defence-tracker/assets/index-CF_p6O-s.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
