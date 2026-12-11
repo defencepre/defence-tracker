@@ -1,4 +1,4 @@
-const CACHE = 'defence-tracker-v3';
+const CACHE = 'defence-tracker-v4';
 const CORE = ['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','404.html','favicon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
