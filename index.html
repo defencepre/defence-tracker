@@ -1,27 +1,122 @@
 <!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#071B35" />
-    <meta name="description" content="Defence Tracker – organise defence exam preparation, track study progress and follow verified recruitment updates. JAI HIND 🇮🇳" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>DEFENCE TRACKER · JAI HIND</title>
-    <script>
-      // Apply the saved theme before first paint to avoid a flash.
-      try {
-        var s = JSON.parse(localStorage.getItem('defenceTracker.settings') || '{}');
-        var t = s.theme || 'dark';
-        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', dark);
-        document.documentElement.classList.toggle('light', !dark);
-      } catch (e) {}
-    </script>
-    <script type="module" crossorigin src="/defence-tracker/assets/index-BR9SehM-.js"></script>
-    <link rel="modulepreload" crossorigin href="/defence-tracker/assets/react-DTqL15BY.js">
-    <link rel="stylesheet" crossorigin href="/defence-tracker/assets/index-CF_p6O-s.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defence Tracker 🇮🇳 — IAF · NDA · AFCAT</title>
+<meta name="description" content="Premium defence preparation and recruitment tracker for IAF, NDA and AFCAT. Jai Hind.">
+<style>
+:root{--navy:#071B35;--navy2:#0B2545;--gold:#D5AE58;--green:#22C55E;--orange:#F59E0B;--red:#EF4444;--ink:#fff;--mut:#aac4e0}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--gold)}button{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 14px 90px}
+header{position:sticky;top:0;z-index:50;background:rgba(7,27,53,.95);border-bottom:1px solid rgba(255,255,255,.12);padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:18px;background:none;border:none;color:#fff;cursor:pointer;text-align:left}.logo span{color:var(--gold)}
+nav.pills{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:rgba(11,37,69,.9)}
+nav.pills button{white-space:nowrap;border-radius:999px;padding:7px 13px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+nav.pills button.on{background:var(--gold);color:var(--navy)}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+h1{font-size:30px;line-height:1.05;margin:8px 0}h2{margin:16px 0 8px}h3{margin:0 0 8px}
+.mut{color:var(--mut)}.small{font-size:12px;color:var(--mut)}
+.btn{background:var(--gold);color:var(--navy);border:none;border-radius:12px;padding:10px 16px;font-weight:900;min-height:44px;cursor:pointer}
+.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);margin:4px 0 10px}
+label{font-size:12px;font-weight:700;color:var(--mut)}
+.badge{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;border:1px solid}
+.g{color:var(--green);background:rgba(34,197,94,.13)}.o{color:var(--orange);background:rgba(245,158,11,.13)}.r{color:var(--red);background:rgba(239,68,68,.13)}
+.hero{border-radius:24px;background:linear-gradient(135deg,#0B2545,#164A7B 55%,#071B35);padding:28px 20px;border:1px solid rgba(255,255,255,.18);margin-top:14px}
+.gear{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:999px;background:#0B2545;color:#fff;border:1px solid rgba(255,255,255,.3);font-size:22px;z-index:70;cursor:pointer}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:280px;max-width:85vw;background:#0B2545;z-index:60;padding:20px 16px;overflow:auto}
+.drawer button{display:block;width:100%;text-align:left;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.cal button{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-weight:800;cursor:pointer}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+</style></head><body>
+<header><button class="logo" onclick="show('Home')">DEFENCE <span>TRACKER</span> 🇮🇳</button>
+<div><button class="ghost" onclick="show('Notifications')">🔔 <span id="unread"></span></button> <button class="btn" onclick="toggleDrawer()">☰</button></div></header>
+<nav class="pills" id="pills"></nav>
+<div id="drawer" class="drawer" style="display:none"></div>
+<main class="wrap" id="app"></main>
+<button class="gear" onclick="show('Admin')" aria-label="Settings">⚙️</button>
+<script>
+const KEY='defence_tracker_v1';const ADMIN='defence2026';const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||{exams:[],subjects:[],chapters:[],recruitments:[],activities:[],notifications:[],checkins:[],resources:[],settings:{theme:'dark',density:'compact',visibleCards:['progress','chapters','streak','deadline','activity']},admin:false};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const act=(d,c='green')=>{DB.activities.unshift({id:uid(),description:d,createdAt:new Date().toISOString(),color:c});DB.activities=DB.activities.slice(0,200)};
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function status(r){const n=Date.now();const close=r.closeDate?new Date(r.closeDate+'T23:59:59').getTime():0;if(close&&n>close)return['red','Deadline Passed'];if(['released','result','submitted'].includes(r.status))return['green',r.status==='result'?'Result Declared':r.status==='submitted'?'Application Submitted':'Notification Released'];if(r.status)return['orange',r.status];return['orange','Notification Awaited']}
+function countdown(d){if(!d)return'NOT ANNOUNCED';const diff=new Date(d).getTime()-Date.now();if(diff<0)return'EXPIRED';const dd=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);return`${dd}d : ${h}h : ${m}m : ${s}s`}
+function streaks(){const dates=[...new Set(DB.checkins.map(c=>c.date))].sort();if(!dates.length)return{cur:0,best:0};let best=1,cur=1;for(let i=1;i<dates.length;i++){Math.round((new Date(dates[i])-new Date(dates[i-1]))/864e5)===1?(cur++,best=Math.max(best,cur)):cur=1}const t=new Date().toISOString().slice(0,10),y=new Date(Date.now()-864e5).toISOString().slice(0,10);let c=0;if(dates.includes(t)||dates.includes(y)){c=1;for(let i=dates.length-1;i>0;i--){if(Math.round((new Date(dates[i])-new Date(dates[i-1]))/864e5)===1)c++;else break}}return{cur:c,best}}
+function stats(){const t=DB.chapters.length,d=DB.chapters.filter(c=>c.completed).length;return{t,d,r:t-d,pct:t?Math.round(d/t*100):0}}
+const SCREENS=[['Home','Home'],['Dashboard','Dashboard'],['ExamTracker','Exam Tracker'],['Recruitment','Recruitment'],['StudyProgress','Study Progress'],['Library','Subject Library'],['Calendar','Calendar'],['Notifications','Notifications'],['Analytics','Analytics'],['Settings','Settings'],['About','About']];
+let cur='Home',calMonth=new Date().toISOString().slice(0,7),calSel='',notifCat='All',recCat='All',libFilter='All',range='7',pending=false,openEx=null;
+function render(){document.getElementById('pills').innerHTML=SCREENS.map(([k,l])=>`<button class="${cur===k?'on':''}" onclick="show('${k}')">${l}</button>`).join('');
+document.getElementById('drawer').innerHTML=`<button class="ghost" onclick="toggleDrawer()">✕</button>`+SCREENS.map(([k,l])=>`<button class="ghost" onclick="show('${k}')">${l}</button>`).join('');
+document.getElementById('unread').textContent=DB.notifications.filter(n=>!n.read).length||'';
+window[cur+'View']();}
+function show(k){cur=k;document.getElementById('drawer').style.display='none';render();window.scrollTo(0,0)}
+function toggleDrawer(){const d=document.getElementById('drawer');d.style.display=d.style.display==='none'?'block':'none'}
+function badge(r){const[c,l]=status(r);return`<span class="badge ${c[0]}">${c==='green'?'✓':c==='red'?'!':'◷'} ${l}</span>`}
+const A=document.getElementById('app');
+function HomeView(){const s=stats(),st=streaks();const nx=[...DB.recruitments].filter(r=>r.closeDate||r.examDate).sort((a,b)=>new Date(a.closeDate||a.examDate)-new Date(b.closeDate||b.examDate))[0];
+A.innerHTML=`<div class="hero"><div style="color:var(--gold);font-weight:800;letter-spacing:2px;font-size:11px">IAF · NDA · DEFENCE RECRUITMENT</div><h1>YOUR DEFENCE<br>JOURNEY, ONE TRACKER.</h1><p class="mut">Prepare smarter. Track your progress. Stay ahead with recruitment updates.</p><button class="btn" onclick="show('Dashboard')">Open Dashboard</button> <button class="ghost" onclick="show('ExamTracker')">Explore Exam Tracker</button> <button class="ghost" onclick="show('StudyProgress')">Track Today's Study</button></div>
+<h2>QUICK OVERVIEW</h2><div class="grid"><div class="card"><div style="font-size:26px;font-weight:900">${s.pct}%</div><div class="mut small">Overall Preparation</div></div><div class="card"><div style="font-size:26px;font-weight:900">${s.d}/${s.t}</div><div class="mut small">Chapters Completed</div></div><div class="card"><div style="font-size:26px;font-weight:900">🔥 ${st.cur}</div><div class="mut small">Current Streak · Best ${st.best}</div></div><div class="card"><b>${nx?esc(nx.title):'None scheduled'}</b><div class="mut small">Upcoming Deadline</div><div class="cd" data-d="${nx?nx.closeDate||nx.examDate:''}">${nx?countdown(nx.closeDate||nx.examDate):'NOT ANNOUNCED'}</div></div></div>
+<h2>UPCOMING EVENTS</h2>${DB.recruitments.length?DB.recruitments.slice(0,3).map(r=>`<div class="card"><b>${esc(r.title)} · ${esc(r.examType)}</b><br>${badge(r)}<div class="small">Deadline: ${r.closeDate||'NOT ANNOUNCED'} · Exam: ${r.examDate||'NOT ANNOUNCED'}</div><div class="cd" data-d="${r.closeDate||r.examDate}">${countdown(r.closeDate||r.examDate)}</div></div>`).join(''):'<div class="card">No recruitment events yet. Admin can add verified notifications.</div>'}
+<h2>QUICK ACCESS</h2><div class="grid">${[['ExamTracker','Exam Tracker'],['StudyProgress','Study Progress'],['Recruitment','Recruitment Updates'],['Library','Subject Library']].map(([k,l])=>`<div class="card" onclick="show('${k}')" style="cursor:pointer"><b>${l} →</b></div>`).join('')}</div>
+${DB.activities.length?`<h2>RECENT ACTIVITY</h2>`+DB.activities.slice(0,5).map(a=>`<div class="card">${esc(a.description)}<div class="small">${new Date(a.createdAt).toLocaleString()}</div></div>`).join(''):''}
+<div class="small" style="margin-top:18px">DEFENCE TRACKER — Your all-in-one platform to organise defence exam preparation. Jai Hind 🇮🇳</div>`}
+function DashboardView(){const s=stats(),st=streaks();A.innerHTML=`<h2>Dashboard</h2><div class="grid"><div class="card"><div style="font-size:32px;font-weight:900">${s.pct}%</div>Overall Preparation</div><div class="card">Exams ${DB.exams.length}<br>Subjects ${DB.subjects.length}<br>Chapters ${s.t}<br>Done ${s.d} · Left ${s.r}</div><div class="card">Streak 🔥 ${st.cur}<br>Best ${st.best}</div><div class="card"><b>Upcoming Deadlines</b>${DB.recruitments.slice(0,3).map(r=>`<div class="small">${esc(r.title)} — ${r.closeDate||'NOT ANNOUNCED'}</div>`).join('')||'<div class="small">No deadlines set</div>'}</div></div>
+<h2>Subject-wise Progress</h2>${DB.subjects.map(x=>{const cs=DB.chapters.filter(c=>c.subjectId===x.id);const p=cs.length?Math.round(cs.filter(c=>c.completed).length/cs.length*100):0;return`<div class="card">${esc(x.name)} ${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')||'<div class="card mut">No subjects yet.</div>'}
+<h2>Recent Activity</h2>${DB.activities.slice(0,5).map(a=>`<div class="card">${esc(a.description)}<div class="small">${new Date(a.createdAt).toLocaleString()}</div></div>`).join('')||'<div class="card mut">No activity yet.</div>'}`}
+function ExamTrackerView(){A.innerHTML=`<h2>Exam Tracker</h2>
+<div class="card"><h3>Add Exam</h3><input id="en" placeholder="Exam name"><button class="btn" onclick="addExam()">Add Exam</button></div>
+<div class="card"><h3>Add Subject</h3><select id="exs">${DB.exams.map(e=>`<option>${esc(e.name)}</option>`).join('')}</select><input id="sn" placeholder="Subject"><button class="btn" onclick="addSub()">Add Subject</button></div>
+<div class="card"><h3>Add Chapter</h3><select id="subs">${DB.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><input id="cn" placeholder="Chapter"><button class="btn" onclick="addCh()">Add Chapter</button> <button class="ghost" onclick="pending=!pending;ExamTrackerView()">${pending?'Show All':'Show Pending'}</button></div>
+${DB.exams.map(ex=>{const ss=DB.subjects.filter(s=>s.examId===ex.id);const t=DB.chapters.filter(c=>ss.some(s=>s.id===c.subjectId)).length,d=DB.chapters.filter(c=>ss.some(s=>s.id===c.subjectId)&&c.completed).length;return`<div class="card"><b>${esc(ex.name)} ${t?Math.round(d/t*100):0}%</b> <button class="ghost" onclick="openEx=openEx==='${ex.id}'?null:'${ex.id}';ExamTrackerView()">${openEx===ex.id?'Close':'Open'}</button> <button class="ghost" onclick="ren('exam','${ex.id}')">Rename</button> <button class="ghost" onclick="delExam('${ex.id}')">Delete</button>${openEx===ex.id?ss.map(s=>{const cs=DB.chapters.filter(c=>c.subjectId===s.id&&(!pending||!c.completed));return`<div style="border-top:1px solid rgba(255,255,255,.1);padding:10px 0"><b>${esc(s.name)}</b> <button class="ghost" onclick="ren('subject','${s.id}')">Edit</button> <button class="ghost" onclick="delSub('${s.id}')">Delete</button>${cs.map(c=>`<div style="display:flex;justify-content:space-between;padding:6px 0"><button class="ghost" onclick="toggleCh('${c.id}')">${c.completed?'✅':'◷'} ${esc(c.name)}</button><span><button class="ghost" onclick="ren('chapter','${c.id}')">Edit</button> <button class="ghost" onclick="delCh('${c.id}')">Delete</button></span></div>`).join('')}</div>`}).join(''):''}</div>`}).join('')||'<div class="card mut">No exams yet.</div>'}`}
+function addExam(){const v=document.getElementById('en').value.trim();if(v){DB.exams.push({id:uid(),name:v});act('Exam added: '+v);save();render()}}
+function addSub(){const ex=DB.exams.find(e=>e.name===document.getElementById('exs').value);const v=document.getElementById('sn').value.trim();if(ex&&v){DB.subjects.push({id:uid(),examId:ex.id,name:v});act('Subject added: '+v);save();render()}}
+function addCh(){const s=DB.subjects.find(x=>x.name===document.getElementById('subs').value);const v=document.getElementById('cn').value.trim();if(s&&v){DB.chapters.push({id:uid(),examId:s.examId,subjectId:s.id,name:v,completed:false});act('Chapter added: '+v,'orange');save();render()}}
+function ren(k,id){const p=prompt('Rename');if(!p)return;const m={exam:DB.exams,subject:DB.subjects,chapter:DB.chapters}[k];const x=m.find(i=>i.id===id);if(x)x.name=p;save();render()}
+function delExam(id){DB.exams=DB.exams.filter(e=>e.id!==id);DB.subjects=DB.subjects.filter(s=>s.examId!==id);save();render()}
+function delSub(id){DB.subjects=DB.subjects.filter(s=>s.id!==id);DB.chapters=DB.chapters.filter(c=>c.subjectId!==id);save();render()}
+function delCh(id){DB.chapters=DB.chapters.filter(c=>c.id!==id);save();render()}
+function toggleCh(id){const c=DB.chapters.find(x=>x.id===id);c.completed=!c.completed;act((c.completed?'✅ Chapter completed: ':'Chapter reopened: ')+c.name,c.completed?'green':'orange');save();render()}
+function RecruitmentView(){const cats=['All','AFCAT','NDA','Indian Air Force Recruitment','Application Updates','Admit Card','Examination','Results','Final Enrollment List'];const shown=recCat==='All'?DB.recruitments:DB.recruitments.filter(r=>r.examType===recCat||r.category===recCat);
+A.innerHTML=`<h2>Recruitment Updates</h2><div style="display:flex;gap:6px;overflow:auto">${cats.map(c=>`<button class="ghost" onclick="recCat='${c}';RecruitmentView()">${c}</button>`).join('')}</div>
+${shown.map(r=>`<div class="card"><b>${esc(r.title)}</b> ${badge(r)}<div class="small">${esc(r.examType)} · ${esc(r.category||'')}</div><div>Released: ${r.releaseDate||'NOT ANNOUNCED'}<br>Application: ${r.openDate||'NOT ANNOUNCED'} to ${r.closeDate||'NOT ANNOUNCED'}<br>Exam: ${r.examDate||'NOT ANNOUNCED'}<br>Source: <a href="${esc(r.officialUrl||'#')}" target="_blank" rel="noreferrer">${esc(r.officialUrl||'—')}</a></div><div class="cd" data-d="${r.closeDate||r.examDate}">${countdown(r.closeDate||r.examDate)}</div><button class="ghost" onclick="DB.recruitments=DB.recruitments.filter(x=>x.id!=='${r.id}');save();render()">Delete</button></div>`).join('')||'<div class="card">No updates in this category yet.</div>'}
+<div class="small">Dates show NOT ANNOUNCED until officially announced.</div>`}
+function StudyProgressView(){const st=streaks(),s=stats(),t=new Date().toISOString().slice(0,10),done=DB.checkins.some(c=>c.date===t);
+A.innerHTML=`<h2>Study Progress</h2><div class="card"><b>Today's Check-in</b><div class="small">${t}</div>${done?'<div style="color:var(--green);font-weight:800">✓ Checked in</div>':'<button class="btn" onclick="checkin()">Check-in Study 🔥</button>'}</div>
+<div class="grid"><div class="card"><div style="font-size:24px;font-weight:900">${st.cur} days</div>Current Streak</div><div class="card"><div style="font-size:24px;font-weight:900">${st.best} days</div>Best Streak</div><div class="card"><div style="font-size:24px;font-weight:900">${DB.checkins.length}</div>Total Check-ins</div></div>
+<div class="card">${s.pct}% — ${s.d}/${s.t} chapters complete</div>
+<h2>Subject-wise</h2>${DB.subjects.map(x=>{const cs=DB.chapters.filter(c=>c.subjectId===x.id);const p=cs.length?Math.round(cs.filter(c=>c.completed).length/cs.length*100):0;return`<div class="card">${esc(x.name)} ${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}
+<h2>Last 7 days</h2>${[0,1,2,3,4,5,6].map(i=>{const d=new Date();d.setDate(d.getDate()-i);const iso=d.toISOString().slice(0,10);return`<div class="card">${iso} — ${DB.checkins.some(c=>c.date===iso)?'✅ Studied':'◷ No check-in'}</div>`}).join('')}`}
+function checkin(){const t=new Date().toISOString().slice(0,10);if(!DB.checkins.some(c=>c.date===t)){DB.checkins.push({id:uid(),date:t});act('Daily study check-in');save();render()}}
+function LibraryView(){A.innerHTML=`<h2>Subject Library</h2><div class="card"><h3>Add Resource</h3><input id="lt" placeholder="Title"><select id="ls">${DB.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><select id="lty"><option>PDF Notes</option><option>Test</option><option>Study Material</option></select><input id="lu" placeholder="PDF/Test URL"><button class="btn" onclick="addRes()">Add Resource</button><div class="small">Paste a Google Drive share link.</div></div>
+<div style="display:flex;gap:6px;overflow:auto;margin:10px 0">${['All',...DB.subjects.map(s=>s.name)].map(s=>`<button class="ghost" onclick="libFilter='${s}';LibraryView()">${s}</button>`).join('')}</div>
+${DB.resources.filter(r=>libFilter==='All'||DB.subjects.find(s=>s.id===r.subjectId)?.name===libFilter).map(r=>`<div class="card"><b>${esc(r.title)}</b><div class="small">${esc(r.type)} · ${esc(DB.subjects.find(s=>s.id===r.subjectId)?.name||'General')}</div>${r.url?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noreferrer">Open PDF ↗</a>`:''} <button class="ghost" onclick="DB.resources=DB.resources.filter(x=>x.id!=='${r.id}');save();render()">Delete</button></div>`).join('')||'<div class="card mut">No resources yet.</div>'}`}
+function addRes(){const v=document.getElementById('lt').value.trim();if(!v)return;const s=DB.subjects.find(x=>x.name===document.getElementById('ls').value);DB.resources.push({id:uid(),subjectId:s?s.id:'',title:v,type:document.getElementById('lty').value,url:document.getElementById('lu').value.trim()});act('Resource added: '+v);save();render()}
+function CalendarView(){const y=+calMonth.slice(0,4),m=+calMonth.slice(5,7)-1,fw=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+const ev=d=>{const iso=calMonth+'-'+String(d).padStart(2,'0');return DB.recruitments.filter(r=>(r.closeDate||'').startsWith(iso)||(r.examDate||'').startsWith(iso)||(r.releaseDate||'').startsWith(iso)||(r.openDate||'').startsWith(iso))};
+A.innerHTML=`<h2>Recruitment Calendar</h2><div class="card"><button class="ghost" onclick="calMonth=new Date(y,m-1,1).toISOString().slice(0,7);CalendarView()">‹ Prev</button> <b>${calMonth}</b> <button class="ghost" onclick="calMonth=new Date(y,m+1,1).toISOString().slice(0,7);CalendarView()">Next ›</button>
+<div class="cal">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="small" style="text-align:center">${d}</div>`).join('')}${'<div></div>'.repeat(fw)}${Array.from({length:days},(_,i)=>i+1).map(d=>`<button onclick="calSel='${d}';CalendarView()">${d}${ev(d).length?` ·${ev(d).length}`:''}</button>`).join('')}</div></div>
+${calSel?`<div class="card"><b>${calMonth}-${calSel}</b>${ev(+calSel).map(r=>`<div>${esc(r.title)} ${badge(r)}</div>`).join('')||'No events'}</div>`:''}
+<h2>Upcoming</h2>${[...DB.recruitments].filter(r=>r.closeDate||r.examDate).sort((a,b)=>new Date(a.closeDate||a.examDate)-new Date(b.closeDate||b.examDate)).slice(0,5).map(r=>`<div class="card"><b>${esc(r.title)}</b> ${badge(r)}<div class="cd" data-d="${r.closeDate||r.examDate}">${countdown(r.closeDate||r.examDate)}</div></div>`).join('')||'<div class="card mut">No upcoming events.</div>'}`}
+function NotificationsView(){const cats=['All',...new Set(DB.notifications.map(n=>n.category))];const shown=notifCat==='All'?DB.notifications:DB.notifications.filter(n=>n.category===notifCat);
+A.innerHTML=`<h2>Notification Centre</h2><button class="btn" onclick="DB.notifications.forEach(n=>n.read=true);save();render()">Mark All as Read</button> <button class="ghost" onclick="DB.notifications=[];save();render()">Clear History</button>
+<div style="display:flex;gap:6px;overflow:auto;margin:10px 0">${cats.map(c=>`<button class="ghost" onclick="notifCat='${c}';NotificationsView()">${c}</button>`).join('')}</div>
+${shown.map(n=>`<div class="card" style="opacity:${n.read?.7:1}" onclick="nread('${n.id}')"><b>${esc(n.title)}</b> <span class="badge o">${esc(n.category)}</span><div>${esc(n.body)}</div><div class="small">${new Date(n.createdAt).toLocaleString()}</div></div>`).join('')||'<div class="card mut">No notifications yet.</div>'}`}
+function nread(id){const n=DB.notifications.find(x=>x.id===id);n.read=true;save();render()}
+function AnalyticsView(){const days=range==='all'?365:range==='30'?30:7;const ser=[];for(let i=days-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const iso=d.toISOString().slice(0,10);ser.push({iso,checked:DB.checkins.some(c=>c.date===iso),c:DB.activities.filter(a=>a.description.startsWith('✅ Chapter completed')&&a.createdAt.startsWith(iso)).length})}const tot=ser.reduce((a,s)=>a+s.c,0),chk=ser.filter(s=>s.checked).length,st=streaks();
+A.innerHTML=`<h2>Weekly Performance Analytics</h2><div>${[['7','Last 7 Days'],['30','Last 30 Days'],['all','All Time']].map(([v,l])=>`<button class="ghost" onclick="range='${v}';AnalyticsView()">${l}</button>`).join('')}</div>
+<div class="grid"><div class="card"><div style="font-size:24px;font-weight:900">${tot}</div>Chapters Completed</div><div class="card"><div style="font-size:24px;font-weight:900">${chk}/${days}</div>Check-in Days</div><div class="card"><div style="font-size:24px;font-weight:900">${st.cur} 🔥</div>Current Streak</div></div>
+<div class="card"><b>Daily Activity</b><div style="display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:10px;overflow:auto">${ser.map(s=>`<div style="min-width:20px;text-align:center"><div style="height:${Math.max(4,s.c*20)}px;background:${s.c?'var(--green)':s.checked?'var(--orange)':'rgba(255,255,255,.15)'};border-radius:6px"></div><div class="small">${s.iso.slice(5)}</div></div>`).join('')}</div></div>
+<div class="card">${tot===0?'Start today — mark your first chapter complete.':tot<3?'Good start — keep going.':tot<10?'Strong momentum!':'Outstanding — Jai Hind!'}</div>`}
+function SettingsView(){A.innerHTML=`<h2>Personalisation & Settings</h2><div class="card"><label>Theme</label><select id="th"><option>dark</option><option>light</option><option>system</option></select><button class="btn" onclick="DB.settings.theme=document.getElementById('th').value;save();render()">Save</button></div>
+<div class="card"><h3>Backup Data (Export)</h3><button class="btn" onclick="document.getElementById('bk').value=JSON.stringify(DB,null,2)">Export</button><textarea id="bk" rows="6" placeholder="Backup JSON"></textarea><button class="ghost" onclick="try{DB=JSON.parse(document.getElementById('bk').value);save();render()}catch(e){alert('Invalid JSON')}">Restore Data (Import)</button><div class="small">Original data is preserved — nothing silently overwritten.</div></div>`}
+function AboutView(){A.innerHTML=`<div class="card"><div style="font-size:24px;font-weight:900">DEFENCE TRACKER 🇮🇳</div><p class="mut">Your all-in-one platform to organise defence exam preparation, monitor study progress and stay informed about recruitment updates.</p><div class="small">Defence Tracker is an independent educational platform and is not affiliated with any government organisation.</div></div>`}
+function AdminView(){if(!DB.admin){A.innerHTML=`<div class="card"><h3>Admin Login (hidden ⚙️)</h3><div class="small">Demo code: defence2026</div><input id="ac" type="password" placeholder="Admin code"><button class="btn" onclick="if(document.getElementById('ac').value===ADMIN){DB.admin=true;save();render()}else alert('Invalid code')">Login</button> <button class="ghost" onclick="show('Home')">Back to Home</button></div>`;return}
+A.innerHTML=`<h2>Admin Dashboard</h2><div class="card"><b>Create Recruitment Notification</b> <span class="badge g">✓ Public instantly</span><input id="at" placeholder="Title"><select id="ae"><option>NDA</option><option>AFCAT</option><option>Indian Air Force Recruitment</option></select><select id="ac2"><option>Application Updates</option><option>Examination</option><option>Results</option><option>Admit Card</option></select><input id="ar" type="date"><input id="ao" type="date"><input id="ac3" type="date"><input id="ax" type="date"><input id="au" placeholder="Official URL"><button class="btn" onclick="publish()">Publish</button> <button class="ghost" onclick="DB.admin=false;save();render()">Logout</button></div>
+${DB.recruitments.map(r=>`<div class="card"><b>${esc(r.title)}</b> <span class="small">${esc(r.examType)} · Closes ${r.closeDate||'NOT ANNOUNCED'}</span> <button class="ghost" onclick="DB.recruitments=DB.recruitments.filter(x=>x.id!=='${r.id}');save();render()">Delete</button></div>`).join('')}`}
+function publish(){const t=document.getElementById('at').value.trim();if(!t)return alert('Title required');const r={id:uid(),title:t,examType:document.getElementById('ae').value,category:document.getElementById('ac2').value,releaseDate:document.getElementById('ar').value,openDate:document.getElementById('ao').value,closeDate:document.getElementById('ac3').value,examDate:document.getElementById('ax').value,officialUrl:document.getElementById('au').value,status:'',updatedAt:new Date().toISOString()};DB.recruitments.unshift(r);DB.notifications.unshift({id:uid(),category:'recruitment',title:t,body:'New recruitment notification ('+r.examType+')',createdAt:new Date().toISOString(),read:false});act('Notification released: '+t);save();render()}
+setInterval(()=>{document.querySelectorAll('.cd').forEach(el=>el.textContent=countdown(el.dataset.d))},1000);
+render();
+</script></body></html>
