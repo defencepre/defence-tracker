@@ -25,10 +25,30 @@
     #mobile-drawer{background:rgba(10,18,36,.92);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
     .drawer-link.nav-pill-active{background:linear-gradient(135deg,#D97706,#B45309)!important;color:#FFFFFF!important;border:1px solid rgba(255,215,130,.65)!important;box-shadow:0 4px 16px rgba(217,119,6,.38), inset 0 1px 0 rgba(255,255,255,.28)!important}
     .drawer-link.nav-pill-active i{color:#FFE9B0!important}
-    #install-app-btn{border:1.5px solid #D5AE58!important;background:linear-gradient(135deg,rgba(213,174,88,.20),rgba(213,174,88,.07))!important;box-shadow:0 4px 16px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.14)!important}
-    #install-app-btn:hover{background:linear-gradient(135deg,rgba(213,174,88,.30),rgba(213,174,88,.12))!important}
     .theme-slider{cursor:grab;-webkit-overflow-scrolling:touch}
-    #drawer-social-row{cursor:grab;-webkit-overflow-scrolling:touch}
+    /* OriginOS 6: slim right sidebar + left Themes & Social Media popup */
+    #mobile-drawer{width:min(62vw,265px)!important;max-width:265px!important;z-index:56!important}
+    @media(min-width:640px){#mobile-drawer{width:265px!important}}
+    #themes-social-trigger.theme-social-trigger-active{border:1px solid rgba(45,212,191,.65)!important;background:linear-gradient(135deg,rgba(13,148,136,.30),rgba(13,148,136,.10))!important;color:#FFFFFF!important;box-shadow:0 4px 16px rgba(13,148,136,.30),inset 0 1px 0 rgba(255,255,255,.18)!important}
+    #theme-social-backdrop{position:fixed;inset:0;z-index:54;background:rgba(3,9,22,.42);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+    #theme-social-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+    #theme-social-popup{position:fixed;z-index:70;left:12px;top:54%;width:clamp(280px,54vw,330px);max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;background:linear-gradient(160deg,rgba(13,28,54,.96),rgba(7,17,36,.94));border:1px solid rgba(255,255,255,.16);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);color:#FFFFFF;padding:18px 18px 14px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px) scale(.98);transform-origin:left center;transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+    #theme-social-popup.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+    @media(min-width:640px){#theme-social-popup{left:auto;right:calc(265px + 18px);transform-origin:right center}}
+    #theme-social-popup h3{margin:0}
+    .tsp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .tsp-head h3{font-size:11px;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.92)}
+    #theme-social-close{width:32px;height:32px;flex:0 0 auto;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);color:#FFFFFF;border:1px solid rgba(255,255,255,.14);cursor:pointer}
+    #theme-social-close:hover{background:rgba(255,255,255,.18)}
+    #theme-social-close svg{width:16px;height:16px}
+    #theme-social-popup #quick-theme-list{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:0 1px}
+    .tsp-divider{height:1px;background:rgba(255,255,255,.12);margin:16px 0 14px}
+    .tsp-subhead{font-size:11px;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.92);margin-bottom:10px!important}
+    #theme-social-popup #drawer-social-row{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:0 1px}
+    .tsp-links{display:flex;flex-wrap:wrap;gap:8px 16px;padding:14px 2px 2px}
+    .tsp-link{font-size:11px;font-weight:700;color:#D5AE58;background:transparent;border:0;padding:2px 0;cursor:pointer}
+    .tsp-link:hover{text-decoration:underline}
+    #toast-container{z-index:80!important}
   </style>
 
   <!-- 100% Offline-Ready: Zero External Scripts, Fonts, or Stylesheets -->
@@ -845,28 +865,29 @@ table{border-collapse:collapse}
       <button type="button" data-nav="notifications" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="bell" class="w-4 h-4 text-[#1769AA]"></i>Notification Centre</button>
       <button type="button" data-nav="settings" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#1769AA]"></i>Personalisation & Settings</button>
 
-      <div class="pt-3 mt-2">
-        <button type="button" id="install-app-btn" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-extrabold hover:bg-white/10 text-left"><i data-lucide="download" class="w-4 h-4 text-[#D5AE58]"></i><span id="install-app-btn-text">Install App (PWA)</span></button>
-      </div>
-
-      <div class="pt-4 mt-2 border-t border-white/10 space-y-1 px-1">
-        <div class="flex items-center justify-between px-2">
-          <span class="text-[10px] uppercase tracking-widest text-muted-dyn font-semibold">Themes (7) • Swipe</span>
-          <button type="button" data-nav="settings" class="text-[10px] font-bold text-[#D5AE58] hover:underline">All Themes</button>
-        </div>
-        <div id="quick-theme-list" class="theme-slider no-scrollbar"></div>
-      </div>
-      <div class="pt-3 mt-1 border-t border-white/10 space-y-2 px-1">
-        <div class="px-2 text-[10px] uppercase tracking-widest text-muted-dyn font-semibold">Follow Us</div>
-        <div id="drawer-social-row" class="flex gap-2 px-1 pb-1 overflow-x-auto no-scrollbar"></div>
-      </div>
-      <div class="pt-3 mt-1 border-t border-white/10 px-2 pb-2 flex items-center gap-3">
-        <button type="button" data-nav="connect" class="text-[10px] font-bold text-[#D5AE58] hover:underline">Connect</button>
-        <button type="button" data-nav="help" class="text-[10px] font-bold text-[#D5AE58] hover:underline">Help Centre</button>
-        <button type="button" data-nav="privacy" class="text-[10px] font-bold text-[#D5AE58] hover:underline">Privacy</button>
-      </div>
+      <button type="button" id="themes-social-trigger" class="drawer-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-left" aria-haspopup="dialog" aria-controls="theme-social-popup" aria-expanded="false"><i data-lucide="palette" class="w-4 h-4 text-[#2DD4BF]"></i><span>Themes & Social Media</span></button>
     </div>
   </aside>
+
+  <!-- OriginOS 6 style Themes & Social Media popup (left floating panel) -->
+  <div id="theme-social-backdrop" aria-hidden="true"></div>
+  <section id="theme-social-popup" role="dialog" aria-modal="true" aria-label="Themes and social media">
+    <div class="tsp-head">
+      <h3>THEMES (7)</h3>
+      <button type="button" id="theme-social-close" aria-label="Close themes and social media"><i data-lucide="x"></i></button>
+    </div>
+    <div id="quick-theme-list" class="theme-slider no-scrollbar"></div>
+    <div class="tsp-divider" role="separator"></div>
+    <h3 class="tsp-subhead">FOLLOW US</h3>
+    <div id="drawer-social-row"></div>
+    <div class="tsp-links">
+      <button type="button" data-nav="connect" class="tsp-link">Connect</button>
+      <button type="button" data-nav="help" class="tsp-link">Help Centre</button>
+      <button type="button" data-nav="privacy" class="tsp-link">Privacy</button>
+    </div>
+  </section>
+
+  
 
   <!-- Main Content Container -->
   <main id="app-main" class="max-w-[1320px] mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-24 min-h-screen"></main>
@@ -1274,11 +1295,11 @@ table{border-collapse:collapse}
             }
           ],
           settings: {
-            theme: "airforce",
+            theme: "ganga",
             density: "comfortable",
             dateFormat: "DD MMM YYYY",
             timeFormat: "12h",
-            bgPreset: "airforce",
+            bgPreset: "ganga",
             customBgUrl: "",
             customCss: "",
             geminiApiKey: "",
@@ -3427,6 +3448,48 @@ table{border-collapse:collapse}
         navigateTo(prev, true);
       }
 
+      // OriginOS 6 style Themes & Social Media popup (left floating panel)
+      const themeSocialBackdrop = document.getElementById("theme-social-backdrop");
+      const themeSocialPopup = document.getElementById("theme-social-popup");
+      const themeSocialTrigger = document.getElementById("themes-social-trigger");
+      const themeSocialCloseBtn = document.getElementById("theme-social-close");
+      function isThemeSocialPopupOpen() { return !!(themeSocialPopup && themeSocialPopup.classList.contains("open")); }
+      function positionThemeSocialPopup() {
+        if (!themeSocialPopup || !themeSocialTrigger) return;
+        const rect = themeSocialTrigger.getBoundingClientRect();
+        const popupH = themeSocialPopup.offsetHeight || 320;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 600;
+        const margin = 12;
+        let top = rect.bottom + 10;
+        if (top + popupH > vh - margin) top = rect.top - popupH - 10;
+        if (top < margin) top = Math.max(margin, Math.min(rect.top, vh - popupH - margin));
+        if (top + popupH > vh - margin) top = Math.max(margin, vh - popupH - margin);
+        themeSocialPopup.style.top = top + "px";
+      }
+      function openThemeSocialPopup() {
+        if (!themeSocialPopup || !themeSocialBackdrop) return;
+        try { renderQuickThemeList(); } catch (e) {}
+        try { renderDrawerSocial(); } catch (e) {}
+        positionThemeSocialPopup();
+        themeSocialBackdrop.classList.add("open");
+        themeSocialPopup.classList.add("open");
+        themeSocialPopup.setAttribute("aria-hidden", "false");
+        if (themeSocialTrigger) { themeSocialTrigger.classList.add("theme-social-trigger-active"); themeSocialTrigger.setAttribute("aria-expanded", "true"); }
+        if (window.requestAnimationFrame) window.requestAnimationFrame(positionThemeSocialPopup);
+      }
+      function closeThemeSocialPopup() {
+        if (themeSocialBackdrop) themeSocialBackdrop.classList.remove("open");
+        if (themeSocialPopup) { themeSocialPopup.classList.remove("open"); themeSocialPopup.setAttribute("aria-hidden", "true"); }
+        if (themeSocialTrigger) { themeSocialTrigger.classList.remove("theme-social-trigger-active"); themeSocialTrigger.setAttribute("aria-expanded", "false"); }
+      }
+      function toggleThemeSocialPopup() { if (isThemeSocialPopupOpen()) closeThemeSocialPopup(); else openThemeSocialPopup(); }
+      if (themeSocialTrigger) themeSocialTrigger.addEventListener("click", function (e) { e.stopPropagation(); toggleThemeSocialPopup(); });
+      if (themeSocialBackdrop) themeSocialBackdrop.addEventListener("click", closeThemeSocialPopup);
+      if (themeSocialCloseBtn) themeSocialCloseBtn.addEventListener("click", closeThemeSocialPopup);
+      document.querySelectorAll("#theme-social-popup [data-nav]").forEach(function (btn) { btn.addEventListener("click", function () { closeThemeSocialPopup(); navigateTo(btn.getAttribute("data-nav")); }); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isThemeSocialPopupOpen()) { e.preventDefault(); e.stopPropagation(); closeThemeSocialPopup(); } }, true);
+      window.addEventListener("resize", function () { if (isThemeSocialPopupOpen()) positionThemeSocialPopup(); });
+
       function openMobileDrawer() {
         const drawer = document.getElementById("mobile-drawer");
         const backdrop = document.getElementById("mobile-drawer-backdrop");
@@ -3438,6 +3501,7 @@ table{border-collapse:collapse}
       }
 
       function closeMobileDrawer() {
+        closeThemeSocialPopup();
         const drawer = document.getElementById("mobile-drawer");
         const backdrop = document.getElementById("mobile-drawer-backdrop");
         if (drawer && backdrop) {
@@ -4775,7 +4839,7 @@ table{border-collapse:collapse}
 
       // --- PWA: Service Worker + Install prompt ---
       let deferredPrompt = null;
-      window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; const b=document.getElementById("install-app-btn"); if(b) b.style.outline="2px solid #D5AE58"; const t=document.getElementById("install-app-btn-text"); if(t) t.textContent="Install App (PWA)"; });
+      window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
       window.addEventListener("appinstalled", () => { const t=document.getElementById("install-app-btn-text"); if(t) t.textContent="✓ Installed — Open App"; showToast("App installed! 🎉", "green"); });
       async function installPwaApp(){
         if (deferredPrompt) { deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; if(r && r.outcome==="accepted"){ showToast("App installed! 🎉", "green"); } deferredPrompt=null; return; }
